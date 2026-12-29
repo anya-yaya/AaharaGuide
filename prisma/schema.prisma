@@ -1,0 +1,107 @@
+// SHOGO:CUSTOM-START prisma-header
+// Managed by Shogo. Do not add a datasource `url` or change the generator `provider` — the database URL is configured in prisma.config.ts (Prisma 7+).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+// SHOGO:CUSTOM-END
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Credential {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("credentials")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Profile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  gender        String
+  age           Int
+  heightCm      Float
+  weightKg      Float
+  goal          String
+  activityLevel String?
+  dietPreference String?
+  updatedAt     DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model LogDay {
+  id        String   @id @default(cuid())
+  userId    String
+  day       String
+  entries   String
+  targets   String?
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, day])
+  @@map("log_days")
+}
+
+model WeightEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  day       String
+  kg        Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, day])
+  @@map("weight_entries")
+}
+
+model CustomFood {
+  id        String   @id @default(cuid())
+  userId    String
+  foodId    String
+  name      String
+  serving   String
+  kcal      Float
+  protein   Float
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, foodId])
+  @@map("custom_foods")
+}
+
+model Celebrated {
+  id        String   @id @default(cuid())
+  userId    String
+  day       String
+  kcal      Boolean  @default(false)
+  protein   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, day])
+  @@map("celebrated")
+}
