@@ -18,6 +18,11 @@ dist-ssr
 .env.local
 .env.*.local
 
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
