@@ -1,4 +1,4 @@
-# AaharaGuide
+# AaharaGuide🌿
 
 **Track your tiffin simply. Fuel your training daily.**
 
